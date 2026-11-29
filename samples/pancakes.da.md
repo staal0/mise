@@ -22,3 +22,16 @@ description: Luftige weekendpandekager.
 ## Noter
 
 Kom blåbær på panden lige efter du har hældt dejen på.
+
+## Oversigt
+
+- Steg i smør, ca. 1 minut på hver side
+  - Hvil 5 minutter
+    - Pisk, til dejen netop er samlet
+      - Pisk sammen
+        - 200 g hvedemel
+        - 2 tsk bagepulver
+        - 1 knivspids salt
+      - 2 æg
+      - 3 dl mælk
+      - 1½ spsk smeltet smør

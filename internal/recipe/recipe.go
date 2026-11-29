@@ -27,13 +27,14 @@ type Recipe struct {
 	Image          string     `yaml:"image,omitempty"`
 	Source         string     `yaml:"source,omitempty"`
 
-	Slug         string  `yaml:"-"`
-	Lang         string  `yaml:"-"` // from a "<slug>.<lang>.md" filename
-	HeadingLang  string  `yaml:"-"` // for writing; defaults to Lang
-	Intro        string  `yaml:"-"`
-	Ingredients  []Group `yaml:"-"`
-	Instructions []Group `yaml:"-"`
-	Notes        string  `yaml:"-"`
+	Slug         string      `yaml:"-"`
+	Lang         string      `yaml:"-"` // from a "<slug>.<lang>.md" filename
+	HeadingLang  string      `yaml:"-"` // for writing; defaults to Lang
+	Intro        string      `yaml:"-"`
+	Ingredients  []Group     `yaml:"-"`
+	Instructions []Group     `yaml:"-"`
+	Grid         []*GridNode `yaml:"-"`
+	Notes        string      `yaml:"-"`
 }
 
 type Group struct {
@@ -119,6 +120,8 @@ func sectionKind(heading string) string {
 	case "instructions", "directions", "method", "steps", "preparation",
 		"fremgangsmåde", "fremgangsmaade", "instruktioner":
 		return "instructions"
+	case "grid", "oversigt":
+		return "grid"
 	}
 	return "other"
 }
@@ -145,6 +148,7 @@ func Parse(slug string, data []byte) (*Recipe, error) {
 	}
 
 	var intro, notes strings.Builder
+	var gridLines []string
 	section := ""
 	var cur *Group
 	prevBlank := true
@@ -161,7 +165,7 @@ func Parse(slug string, data []byte) (*Recipe, error) {
 			if section != "other" && r.HeadingLang == "" {
 				// Remember Danish headings so a re-save keeps them.
 				switch strings.ToLower(strings.TrimSpace(line[3:])) {
-				case "ingredienser", "fremgangsmåde", "fremgangsmaade", "instruktioner":
+				case "ingredienser", "fremgangsmåde", "fremgangsmaade", "instruktioner", "oversigt":
 					r.HeadingLang = "da"
 				}
 			}
@@ -177,6 +181,8 @@ func Parse(slug string, data []byte) (*Recipe, error) {
 			intro.WriteString(line + "\n")
 		case "other":
 			notes.WriteString(line + "\n")
+		case "grid":
+			gridLines = append(gridLines, line)
 		case "ingredients", "instructions":
 			groups := &r.Ingredients
 			if section == "instructions" {
@@ -207,6 +213,7 @@ func Parse(slug string, data []byte) (*Recipe, error) {
 		}
 		prevBlank = t == ""
 	}
+	r.Grid = parseGrid(gridLines)
 	r.Intro = strings.TrimSpace(intro.String())
 	r.Notes = strings.TrimSpace(notes.String())
 	r.Ingredients = dropEmpty(r.Ingredients)
@@ -227,13 +234,13 @@ func dropEmpty(gs []Group) []Group {
 	return out
 }
 
-type Headings struct{ Ingredients, Instructions, Notes, Equipment string }
+type Headings struct{ Ingredients, Instructions, Grid, Notes, Equipment string }
 
 func SectionHeadings(lang string) Headings {
 	if Lang(lang) == "da" {
-		return Headings{"Ingredienser", "Fremgangsmåde", "Noter", "Udstyr"}
+		return Headings{"Ingredienser", "Fremgangsmåde", "Oversigt", "Noter", "Udstyr"}
 	}
-	return Headings{"Ingredients", "Instructions", "Notes", "Equipment"}
+	return Headings{"Ingredients", "Instructions", "Grid", "Notes", "Equipment"}
 }
 
 func Lang(tag string) string {
@@ -283,6 +290,11 @@ func (r *Recipe) Markdown() ([]byte, error) {
 	h := SectionHeadings(hl)
 	writeGroups(h.Ingredients, r.Ingredients, false)
 	writeGroups(h.Instructions, r.Instructions, true)
+	if len(r.Grid) > 0 {
+		var g strings.Builder
+		writeGrid(&g, r.Grid, 0)
+		b.WriteString("\n## " + h.Grid + "\n\n" + g.String())
+	}
 	if r.Notes != "" {
 		b.WriteString("\n" + r.Notes + "\n")
 	}

@@ -28,12 +28,26 @@
       <output id="scale-label">{{if .BaseYield}}{{yieldText $.Lang .R.RecipeYield}}{{else}}1×{{end}}</output>
       <button type="button" data-step="1" aria-label="{{$T.more}}">+</button>
     </div>
+    {{if $r.Grid}}<div class="view-switch" id="view-switch">
+      <button type="button" data-view="list" class="on">{{$T.viewList}}</button>
+      <button type="button" data-view="grid">{{$T.viewGrid}}</button>
+    </div>{{end}}
     <button type="button" id="cook" class="cook-btn">{{$T.cookMode}}</button>
   </div>
 
   {{with $r.Intro}}<div class="prose">{{markdown .}}</div>{{end}}
 
-  <div class="cols">
+  {{if $r.Grid}}{{$g := gridLayout $r.Grid}}
+  <div class="grid-view" id="grid-view" hidden>
+    <table class="recipe-grid">
+      {{range $g}}<tr>{{range .}}<td{{if gt .Rowspan 1}} rowspan="{{.Rowspan}}"{{end}}{{if gt .Colspan 1}} colspan="{{.Colspan}}"{{end}} class="{{if .Ingredient}}ing{{else}}step{{end}}">
+        {{- if .Ingredient}}{{range segments .Text}}{{if .IsQty}}<span class="q" data-q="{{num .Qty}}" data-s="{{.Style}}">{{.Text}}</span>{{else}}{{.Text}}{{end}}{{end}}{{else}}{{.Text}}{{end -}}
+      </td>{{end}}</tr>
+      {{end}}
+    </table>
+  </div>{{end}}
+
+  <div class="cols" id="list-view">
     {{if $r.Ingredients}}
     <section class="ingredients">
       <h2 lang="{{$.Lang}}">{{$T.ingredients}}</h2>

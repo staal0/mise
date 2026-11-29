@@ -56,6 +56,10 @@ func New(dir string) *Server {
 	funcs := template.FuncMap{
 		"duration": func(lang, d string) string { return recipe.FormatDuration(d, translations[lang]["hourUnit"]) },
 		"segments": recipe.SplitQuantity,
+		"gridLayout": func(g []*recipe.GridNode) [][]recipe.GridCell {
+			rows, _ := recipe.GridLayout(g)
+			return rows
+		},
 		"markdown": func(s string) template.HTML {
 			var b bytes.Buffer
 			src := []byte(s)

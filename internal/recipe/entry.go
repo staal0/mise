@@ -130,4 +130,7 @@ func inherit(v, base *Recipe) {
 	lst(&v.Keywords, base.Keywords)
 	grp(&v.Ingredients, base.Ingredients)
 	grp(&v.Instructions, base.Instructions)
+	if len(v.Grid) == 0 {
+		v.Grid = base.Grid
+	}
 }

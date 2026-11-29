@@ -123,6 +123,29 @@ Anything else, as normal Markdown.
 
 **Scaling.** A number at the start of an ingredient line is scaled: `200`, `1,5`, `1.5`, `1 1/2`, `1½`, `½` or a range like `2-3`. Write the amount first if you want it to scale. `recipeYield` is the number of portions, shown as "4 portioner" or "4 servings" depending on the interface language. The servings picker scales from it. If `recipeYield` is text without a number, it is shown as written and the picker shows a multiplier instead.
 
+## Grid view
+
+A recipe can have an optional `## Grid` (or `## Oversigt`) section, which the recipe page can show as a table in the style of Cooking for Engineers. Each step spans the ingredients it combines, so you can read the whole recipe at a glance. The section is a nested list: steps are items, and the ingredients or earlier steps they use are indented under them.
+
+```markdown
+## Grid
+
+- Preheat the oven to 200 °C
+- Fry in butter, about 1 minute per side
+  - Rest 5 minutes
+    - Whisk until just combined
+      - Whisk together
+        - 200 g flour
+        - 2 tsp baking powder
+      - 2 eggs
+      - 3 dl milk
+```
+
+- A top-level item with nothing under it, like "Preheat the oven", becomes a full-width row at the top.
+- The leaves are ingredient lines, so they scale with the servings picker.
+- Recipes with a grid get a **List / Grid** switch, and the choice is remembered.
+- A language version without its own grid uses the default file's grid.
+
 ## Languages
 
 **Interface.** The interface is available in English and Danish. By default it follows the browser's language. The 🌐 button in the header switches it, and the choice is remembered in a cookie.

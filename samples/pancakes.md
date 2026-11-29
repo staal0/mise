@@ -27,3 +27,16 @@ keywords: [sweet, quick]
 ## Notes
 
 Add blueberries to the pan right after pouring the batter.
+
+## Grid
+
+- Fry in butter, about 1 minute per side
+  - Rest 5 minutes
+    - Whisk until just combined
+      - Whisk together
+        - 200 g flour
+        - 2 tsp baking powder
+        - 1 pinch salt
+      - 2 eggs
+      - 3 dl milk
+      - 1½ tbsp melted butter

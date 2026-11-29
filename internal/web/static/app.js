@@ -181,7 +181,7 @@ const T = window.T || {};
   });
 
   document.addEventListener("click", (e) => {
-    const li = e.target.closest(".ingredients li, .steps li");
+    const li = e.target.closest(".ingredients li, .steps li, .recipe-grid td");
     if (!li) return;
     li.classList.toggle("done");
     if (li.closest(".steps")) {
@@ -189,4 +189,25 @@ const T = window.T || {};
       if (next && document.body.classList.contains("cook")) next.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   });
+})();
+
+(function () {
+  const sw = document.getElementById("view-switch");
+  if (!sw) return;
+  const grid = document.getElementById("grid-view");
+  const list = document.getElementById("list-view");
+  function show(view) {
+    grid.hidden = view !== "grid";
+    list.hidden = view === "grid";
+    for (const b of sw.children) b.classList.toggle("on", b.dataset.view === view);
+  }
+  sw.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-view]");
+    if (!b) return;
+    show(b.dataset.view);
+    try { localStorage.setItem("view", b.dataset.view); } catch (_) { /* storage blocked */ }
+  });
+  let saved = "list";
+  try { saved = localStorage.getItem("view") || "list"; } catch (_) { /* storage blocked */ }
+  show(saved);
 })();

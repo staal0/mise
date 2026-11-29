@@ -49,3 +49,25 @@ keywords: [oven, freezer-friendly]
 
 1. Layer sauce, sheets and béchamel in a dish, three times over.
 2. Top with cheese and bake at 200 °C for 45 minutes.
+
+## Grid
+
+- Bake at 200 °C for 45 minutes
+  - Layer in a dish, three times over
+    - Simmer 20 minutes
+      - Brown
+        - 500 g minced beef
+        - 1 onion, chopped
+        - 2 cloves garlic
+      - 1 can (400 g) chopped tomatoes
+      - 2 tbsp tomato paste
+      - 1 tsp dried oregano
+    - Simmer until thick
+      - Whisk in a little at a time
+        - Cook 1 minute
+          - 50 g butter
+          - 50 g flour
+        - 7,5 dl milk
+      - ¼ tsp nutmeg
+    - 12 lasagne sheets
+  - 100 g grated cheese

@@ -3,6 +3,7 @@
   --fg: #2b2724;
   --muted: #7a7068;
   --line: #e6ddd0;
+  --grid-line: #c9b8a4;
   --card: #fffdf9;
   --accent: #6f4e37;
   --accent-soft: #efe6da;
@@ -18,6 +19,7 @@
   --fg: #ede6dc;
   --muted: #a0968b;
   --line: #36312c;
+  --grid-line: #5a5048;
   --card: #24211e;
   --accent: #c9a27e;
   --accent-soft: #33291f;
@@ -33,6 +35,7 @@
     --fg: #ede6dc;
     --muted: #a0968b;
     --line: #36312c;
+    --grid-line: #5a5048;
     --card: #24211e;
     --accent: #c9a27e;
     --accent-soft: #33291f;
@@ -46,6 +49,7 @@
 :root[data-theme="light"] { color-scheme: light; }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.55; font-size: 17px; }
 main { max-width: 1100px; margin: 0 auto; padding: 0 16px 64px; }
 a { color: var(--accent); }
@@ -143,6 +147,17 @@ body.cook { font-size: 22px; }
 body.cook .top, body.cook .site-foot, body.cook .hero, body.cook .desc-wrap,body.cook .recipe-head .tags, body.cook .recipe-foot { display: none; }
 body.cook main { padding-top: 16px; }
 body.cook .recipe-head { margin-top: 0; }
+.view-switch { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.view-switch button { padding: 8px 12px; border: 0; background: var(--card); color: var(--muted); }
+.view-switch button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.grid-view { overflow-x: auto; margin: 16px 0; }
+.recipe-grid { border-collapse: collapse; min-width: 100%; }
+.recipe-grid td { border: 1px solid var(--grid-line); padding: 8px 10px; vertical-align: middle; cursor: pointer; overflow-wrap: break-word; hyphens: auto; }
+.recipe-grid td.ing { background: var(--card); min-width: 7rem; }
+.recipe-grid td.step { background: var(--accent-soft); min-width: 6rem; }
+.recipe-grid td.done { color: var(--done); text-decoration: line-through; }
+body.cook .recipe-grid { font-size: 1rem; }
+body.cook .view-switch { display: none; }
 /* Servings are chosen before cooking. */
 body.cook .controls { margin: 12px 0 8px; padding: 8px 0; font-size: 1rem; flex-wrap: nowrap; }
 body.cook .scaler button { display: none; }
