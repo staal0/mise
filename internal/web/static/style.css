@@ -112,10 +112,17 @@ h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; margin: 0 0 8px; 
 .facts li > span:first-child { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 
 .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 24px 0 8px; padding: 12px 0; border-block: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 2; }
-.scaler { display: flex; align-items: center; gap: 4px; }
+.scaler { display: flex; align-items: center; gap: 8px; }
 .scaler button { width: 44px; height: 44px; padding: 0; font-size: 1.3rem; background: var(--card); color: var(--accent); }
 .scaler output { min-width: 120px; text-align: center; font-weight: 600; cursor: pointer; }
 .cook-btn.on { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.cook-btn, .view-switch button { white-space: nowrap; }
+@media (max-width: 560px) {
+  .controls { row-gap: 20px; }
+  .scaler { gap: 4px; }
+  .scaler output { min-width: 6.5em; }
+  .view-switch + .cook-btn { flex-basis: 100%; }
+}
 
 .cols { display: grid; gap: 8px 48px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 760px) { .cols { grid-template-columns: minmax(240px, 2fr) minmax(0, 3fr); } }
@@ -159,11 +166,11 @@ body.cook .recipe-head { margin-top: 0; }
 body.cook .recipe-grid { font-size: 1rem; }
 body.cook .view-switch { display: none; }
 /* Servings are chosen before cooking. */
-body.cook .controls { margin: 12px 0 8px; padding: 8px 0; font-size: 1rem; flex-wrap: nowrap; }
+body.cook .controls { display: flex; margin: 12px 0 8px; padding: 8px 0; font-size: 1rem; flex-wrap: nowrap; }
 body.cook .scaler button { display: none; }
 body.cook .scaler output { min-width: 0; text-align: left; cursor: default; pointer-events: none; color: var(--muted); }
 body.cook .scaler.plain { visibility: hidden; }
-body.cook .cook-btn { padding: 8px 12px; font-size: .9rem; white-space: nowrap; }
+body.cook .cook-btn { padding: 8px 12px; font-size: .9rem; white-space: nowrap; flex-basis: auto; }
 body.cook h1 { font-size: 1.6rem; }
 body.cook .steps li { padding-block: 14px; }
 body.cook .steps li.current { background: var(--accent-soft); outline: 2px solid var(--accent); }
